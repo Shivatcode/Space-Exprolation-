@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Explorer</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<style>
+body {
+  background-color: #0b0f1a;
+  color: white;
+}
+
+.hero {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa') center/cover no-repeat;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold">🚀 Space Explorer</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#planets">Planets</a></li>
+        <li class="nav-item"><a class="nav-link" href="#missions">Missions</a></li>
+        <li class="nav-item"><a class="nav-link" href="#stats">Stats</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero d-flex align-items-center text-center">
+  <div class="container">
+    <h1 class="display-3 fw-bold" id="typing"></h1>
+    <p class="lead">Discover Space Like Never Before 🌌</p>
+    <button class="btn btn-outline-info btn-lg mt-3" onclick="scrollToSection('planets')">
+      Start Exploring 🚀
+    </button>
+  </div>
+</section>
+
+<!-- PLANETS -->
+<section id="planets" class="py-5 container text-center">
+  <h2 class="mb-5">🪐 Planets</h2>
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <div class="card shadow-lg text-dark">
+        <div class="card-body">
+          <h4>🔴 Mars</h4>
+          <p>Red planet with signs of ancient water.</p>
+          <button class="btn btn-danger w-100" onclick="showInfo('Mars')">Explore</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-lg text-dark">
+        <div class="card-body">
+          <h4>🟠 Jupiter</h4>
+          <p>Largest planet with massive storms.</p>
+          <button class="btn btn-warning w-100" onclick="showInfo('Jupiter')">Explore</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-lg text-dark">
+        <div class="card-body">
+          <h4>🟡 Saturn</h4>
+          <p>Famous for its beautiful rings.</p>
+          <button class="btn btn-info w-100" onclick="showInfo('Saturn')">Explore</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MISSIONS -->
+<section id="missions" class="py-5 bg-dark text-center">
+  <div class="container">
+    <h2 class="mb-5">🚀 Missions</h2>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card shadow text-dark">
+          <div class="card-body">
+            <h5>Apollo 11</h5>
+            <p>First humans on the Moon.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow text-dark">
+          <div class="card-body">
+            <h5>Voyager 1</h5>
+            <p>Farthest spacecraft from Earth.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow text-dark">
+          <div class="card-body">
+            <h5>James Webb</h5>
+            <p>Most powerful telescope.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="py-5 container text-center">
+  <h2 class="mb-5">📊 Space Stats</h2>
+
+  <div class="row g-4">
+    <div class="col-md-3">
+      <div class="bg-dark p-3 rounded">
+        <h3 id="planetsCount">0</h3>
+        <p>Planets</p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="bg-dark p-3 rounded">
+        <h3 id="moonsCount">0</h3>
+        <p>Moons</p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="bg-dark p-3 rounded">
+        <h3 id="missionsCount">0</h3>
+        <p>Missions</p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="bg-dark p-3 rounded">
+        <h3 id="starsCount">0</h3>
+        <p>Billion Stars</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-3 bg-black">
+  <p>© 2026 Space Explorer | Inspired by NASA</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal fade" id="infoModal">
+  <div class="modal-dialog">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header">
+        <h5 id="modalTitle"></h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+/* Typing Effect */
+const text = "Explore The Universe 🚀";
+let i = 0;
+
+function typing(){
+  if(i < text.length){
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typing, 70);
+  }
+}
+typing();
+
+/* Smooth Scroll */
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+/* Modal Data */
+const data = {
+  Mars: "Mars may have supported life billions of years ago. 🚀",
+  Jupiter: "Jupiter protects Earth by attracting asteroids. 🌪️",
+  Saturn: "Saturn's rings are made of ice particles. 💍"
+};
+
+function showInfo(planet){
+  document.getElementById("modalTitle").innerHTML = "🪐 " + planet;
+  document.getElementById("modalContent").innerHTML = data[planet];
+  new bootstrap.Modal(document.getElementById("infoModal")).show();
+}
+
+/* Counter Animation */
+function animate(id, target){
+  let count = 0;
+
+  let interval = setInterval(()=>{
+    count += Math.ceil(target/50);
+    if(count >= target){
+      count = target;
+      clearInterval(interval);
+    }
+    document.getElementById(id).innerText = count;
+  },30);
+}
+
+animate("planetsCount", 8);
+animate("moonsCount", 290);
+animate("missionsCount", 600);
+animate("starsCount", 200);
+
+/* Scroll Animation */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("animate__animated","animate__fadeInUp");
+    }
+  });
+});
+
+document.querySelectorAll(".card, #stats div").forEach(el => {
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>

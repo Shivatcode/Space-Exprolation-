@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Tooltip Example</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+
+<div class="container mt-5">
+    <h2>Tooltip Examples</h2>
+    <br><br>
+
+    <button type="button" class="btn btn-primary"
+        data-bs-toggle="tooltip" 
+        data-bs-placement="top"
+        title="This is a basic tooltip">
+        Hover over me (top)
+    </button>
+
+    <button type="button" class="btn btn-secondary ms-2"
+        data-bs-toggle="tooltip"
+        data-bs-placement="right"
+        title="Tooltip on right">
+        Right tooltip
+    </button>
+
+    <button type="button" class="btn btn-success ms-2"
+        data-bs-toggle="tooltip"
+        data-bs-placement="bottom"
+        title="Tooltip on bottom">
+        Bottom tooltip
+    </button>
+
+    <button type="button" class="btn btn-danger ms-2"
+        data-bs-toggle="tooltip"
+        data-bs-placement="left"
+        title="Tooltip on left">
+        Left tooltip
+    </button>
+
+    <button type="button" class="btn btn-info ms-2"
+        data-bs-toggle="tooltip"
+        data-bs-html="true"
+        title="<em>Tooltip</em> <u>with</u> <b>HTML</b>">
+        HTML tooltip
+    </button>
+
+    <button type="button" class="btn btn-warning ms-2"
+        id="customTooltip"
+        title="This tooltip has delay">
+        Tooltip with delay
+    </button>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    const tooltipList = [...tooltipTriggerList].map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+ 
+    const customTooltip = new bootstrap.Tooltip(
+        document.getElementById('customTooltip'),
+        {
+            delay: { show: 500, hide: 200 },
+            placement: 'bottom',
+            trigger: 'hover focus'
+        }
+    );
+
+});
+</script>
+
+</body>
+</html>
+```

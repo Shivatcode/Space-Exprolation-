@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Explorer</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background-color: #05070a;
+    color: white;
+    background: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=2000')  center/cover fixed no-repeat; 
+}
+
+.hero {
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.452);
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-text {
+    text-shadow: 0 0 20px rgba(0,0,0,0.7);
+}
+
+#planet3d {
+    width: 100%;
+    height: 400px;
+}
+
+
+.hover-card { transition: 0.3s; }
+.hover-card:hover { transform: translateY(-8px); }
+
+.hover-box { transition: 0.3s; }
+.hover-box:hover { transform: scale(1.05); }
+
+.hover-btn { transition: 0.3s; }
+.hover-btn:hover { transform: scale(1.1); }
+
+</style>
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-dark bg-dark navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand fw-bold"> Space Explorer</a>
+        <div>
+            <a href="#planets" class="nav-link d-inline text-white">Discovery</a>
+            <a href="#stats" class="nav-link d-inline text-white">Stats</a>
+        </div>
+    </div>
+</nav>
+
+
+<section class="hero d-flex align-items-center justify-content-center text-center">
+    <div>
+        <h1 id="typing" class="display-3 fw-bold mb-3 hero-text"></h1>
+        <p class="text-light opacity-75 mb-4">
+            Real-time cosmic data at your fingertips.
+        </p>
+        <a href="#planets" class="btn btn-outline-info px-4 py-2 rounded-pill hover-btn">
+            Explore Universe
+        </a>
+    </div>
+</section>
+
+
+<section class="container text-center py-5">
+    <h2>🌍 3D Planet</h2>
+    <div id="planet3d" class="bg-dark rounded hover-box"></div>
+</section>
+
+
+<section id="planets" class="container py-5">
+    <h2 class="text-center mb-4">🪐 Planets</h2>
+
+    <div class="row text-center">
+
+        <div class="col-md-4 mb-4">
+            <div class="card bg-dark text-white p-3 hover-card">
+                <h3>Mars</h3>
+                <p class="small">Red planet with volcano</p>
+                <button class="btn btn-danger hover-btn" onclick="showInfo('Mars')">Explore</button>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card bg-dark text-white p-3 hover-card">
+                <h3>Jupiter</h3>
+                <p class="small">Largest planet</p>
+                <button class="btn btn-warning hover-btn" onclick="showInfo('Jupiter')">Explore</button>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card bg-dark text-white p-3 hover-card">
+                <h3>Saturn</h3>
+                <p class="small">Planet woith rings</p>
+                <button class="btn btn-info hover-btn" onclick="showInfo('Saturn')">Explore</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<section id="stats" class="container text-center py-5">
+    <div class="row">
+
+        <div class="col-6 col-md-3 mb-3">
+            <div class="p-3 border rounded hover-box">
+                <h2 id="planetsCount">8</h2>
+                <p>Planets</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3 mb-3">
+            <div class="p-3 border rounded hover-box">
+                <h2 id="moonsCount">290</h2>
+                <p>Moons</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3 mb-3">
+            <div class="p-3 border rounded hover-box">
+                <h2 id="missionsCount">600</h2>
+                <p>Missions</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3 mb-3">
+            <div class="p-3 border rounded hover-box">
+                <h2 id="starsCount">200</h2>
+                <p>Billion Stars</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<div class="modal fade" id="infoModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content bg-dark text-white">
+            <div class="modal-header">
+                <h5 id="modalTitle"></h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalContent"></div>
+        </div>
+    </div>
+</div>
+
+
+<footer class="text-center py-3">
+    <p class="small text-secondary">© 2026 Space Explorer</p>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+<script>
+
+const text = "Explore The Universe 🚀";
+let i = 0;
+function typing() {
+    if(i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 80);
+    }
+}
+typing();
+
+
+const spaceData = {
+    Mars: "Mars is the fourth planet from the Sun.",
+    Jupiter: "Jupiter is the largest planet.",
+    Saturn: "Saturn is famous for rings."
+};
+
+function showInfo(planet) {
+    document.getElementById("modalTitle").innerHTML = planet;
+    document.getElementById("modalContent").innerHTML = spaceData[planet];
+    new bootstrap.Modal(document.getElementById("infoModal")).show();
+}
+
+window.addEventListener("load", () => {
+
+    const container = document.getElementById("planet3d");
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+        45,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        1000
+    );
+    camera.position.z = 5;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    container.appendChild(renderer.domElement);
+
+    const loader = new THREE.TextureLoader();
+    const earthTexture = loader.load(
+        "https://threejs.org/examples/textures/land_ocean_ice_cloud_2048.jpg"
+    );
+
+    const geometry = new THREE.SphereGeometry(2, 64, 64);
+    const material = new THREE.MeshStandardMaterial({ map: earthTexture });
+    const earth = new THREE.Mesh(geometry, material);
+    scene.add(earth);
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+
+    const pointLight = new THREE.PointLight(0xffffff, 1.5);
+    pointLight.position.set(5, 3, 5);
+    scene.add(pointLight);
+
+    function animate() {
+        requestAnimationFrame(animate);
+        earth.rotation.y += 0.003;
+        renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener("resize", () => {
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+    });
+
+});
+</script>
+
+</body>
+</html>

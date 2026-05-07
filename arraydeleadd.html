@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List App</title>
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+</head>
+
+<body class="container mt-5 border border-3 border-success">
+
+    <ol id="myol" class="mt-3 text-danger"></ol>
+
+    <h1>Enter New Item :</h1>
+    <input type="text" id="new_textbox" class="form-control mb-2">
+
+    <button onclick="add()" class="btn btn-outline-primary mb-2">
+        Add Item in list
+    </button>
+
+    <button onclick="delete_last()" class="btn btn-outline-danger mb-2">
+        Delete last
+    </button>
+
+<script>
+    var array1 = [10,20,30,40,50];
+    display();
+
+    function add(){
+        var new_data = document.getElementById("new_textbox").value;
+        array1.push(new_data);
+        display();
+    }
+
+    function display(){
+        document.getElementById("myol").innerHTML = "";
+
+        for (var temp of array1){
+            var li_next = document.createElement("li");
+            li_next.innerHTML = temp;
+            document.getElementById("myol").appendChild(li_next);
+        }
+    }
+
+    function delete_last(){
+        var deleted_item = array1.pop();
+        alert('item ' + deleted_item + ' deleted');
+        display();
+    }
+</script>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

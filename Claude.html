@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Hub</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+  <style>
+    body { background-color: #0a0a0f; }
+    .card { transition: transform 0.3s, box-shadow 0.3s; }
+    .card:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(0,200,255,0.4); }
+  </style>
+</head>
+
+<body class="text-white">
+
+<!-- LOADER -->
+<div id="loader" class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black" style="z-index:9999">
+  <div class="text-center">
+    <div class="spinner-border text-info mb-3" style="width:3rem;height:3rem"></div>
+    <p class="text-info fw-bold">Launching Space Hub...</p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4 text-info">
+      <i class="bi bi-stars me-2"></i>Space Hub
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto gap-2">
+        <li class="nav-item"><a class="nav-link active text-info" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#planets">Planets</a></li>
+        <li class="nav-item"><a class="nav-link" href="#missions">Missions</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="home" class="bg-dark text-center py-5 border-bottom border-secondary">
+  <h1 class="display-4">Explore Space</h1>
+  <p class="text-secondary">Discover planets and missions</p>
+</div>
+
+<!-- PLANETS -->
+<div id="planets" class="container py-5">
+  <div class="row">
+
+    <!-- Mars -->
+    <div class="col-md-4 mb-4">
+      <div class="card bg-dark">
+        <img src="https://images.unsplash.com/photo-1580428180126-5f0e8d3c9d91"
+             class="card-img-top" style="height:200px;object-fit:cover;" loading="lazy">
+        <div class="card-body">
+          <h5>Mars</h5>
+          <button class="btn btn-danger explore-btn" data-planet="Mars">Explore</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jupiter -->
+    <div class="col-md-4 mb-4">
+      <div class="card bg-dark">
+        <img src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4"
+             class="card-img-top" style="height:200px;object-fit:cover;" loading="lazy">
+        <div class="card-body">
+          <h5>Jupiter</h5>
+          <button class="btn btn-warning explore-btn" data-planet="Jupiter">Explore</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Saturn -->
+    <div class="col-md-4 mb-4">
+      <div class="card bg-dark">
+        <img src="https://images.unsplash.com/photo-1614315517650-3771cf72d18a"
+             class="card-img-top" style="height:200px;object-fit:cover;" loading="lazy">
+        <div class="card-body">
+          <h5>Saturn</h5>
+          <button class="btn btn-info explore-btn" data-planet="Saturn">Explore</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="planetModal">
+  <div class="modal-dialog">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header">
+        <h5 id="planetTitle"></h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="planetInfo"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ✅ FIXED LOADER */
+function hideLoader() {
+  const loader = document.getElementById("loader");
+  if (loader) loader.style.display = "none";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(hideLoader, 1200);
+});
+
+window.addEventListener("load", hideLoader);
+
+/* PLANET DATA */
+const planetData = {
+  Mars: "Mars is the Red Planet with giant volcanoes.",
+  Jupiter: "Jupiter is the largest planet with a giant storm.",
+  Saturn: "Saturn has beautiful rings made of ice."
+};
+
+/* BUTTON CLICK */
+document.querySelectorAll(".explore-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    let planet = btn.dataset.planet;
+
+    document.getElementById("planetTitle").innerText = planet;
+    document.getElementById("planetInfo").innerText = planetData[planet];
+
+    new bootstrap.Modal(document.getElementById("planetModal")).show();
+  });
+});
+</script>
+
+</body>
+</html>
