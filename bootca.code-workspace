@@ -6,8 +6,5 @@
 		{
 			"path": "../bootstrap"
 		}
-	],
-	"settings": {
-		"liveServer.settings.multiRootWorkspaceName": "bootca"
-	}
+	]
 }
